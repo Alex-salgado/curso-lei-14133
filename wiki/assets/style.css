@@ -1,0 +1,1097 @@
+/* ALS Criar Curso: Wiki HTML Pessoal (100% offline, 3 temas: Claro, Escuro, Sépia) */
+
+:root,
+html[data-theme="claro"] {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: #cbd5e1;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --accent-text: #1d4ed8;
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --info: #0369a1;
+  --info-bg: #e0f2fe;
+  --tip: #0f766e;
+  --tip-bg: #ccfbf1;
+  --question: #6d28d9;
+  --question-bg: #ede9fe;
+  --example: #4338ca;
+  --example-bg: #e0e7ff;
+  --abstract: #334155;
+  --abstract-bg: #f1f5f9;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+  --inline-code-bg: #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="escuro"] {
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --bg-hover: #334155;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --accent: #60a5fa;
+  --accent-soft: #1e3a5f;
+  --accent-text: #93c5fd;
+  --success: #4ade80;
+  --success-bg: #14532d;
+  --warning: #fbbf24;
+  --warning-bg: #451a03;
+  --danger: #f87171;
+  --danger-bg: #450a0a;
+  --info: #38bdf8;
+  --info-bg: #0c4a6e;
+  --tip: #2dd4bf;
+  --tip-bg: #134e4a;
+  --question: #c084fc;
+  --question-bg: #3b0764;
+  --example: #818cf8;
+  --example-bg: #1e1b4b;
+  --abstract: #cbd5e1;
+  --abstract-bg: #1e293b;
+  --code-bg: #020617;
+  --code-text: #e2e8f0;
+  --inline-code-bg: #1e293b;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="sepia"] {
+  --bg-page: #f5ecd7;
+  --bg-surface: #fbf6e9;
+  --bg-subtle: #efe3c6;
+  --bg-hover: #e4d4b0;
+  --text-main: #3b2f20;
+  --text-muted: #6c5840;
+  --border-color: #d6c39c;
+  --accent: #9a521b;
+  --accent-soft: #f2dec0;
+  --accent-text: #7c3f12;
+  --success: #2f6f3e;
+  --success-bg: #dfeedc;
+  --warning: #9a5b13;
+  --warning-bg: #f6e3bc;
+  --danger: #9f2d2d;
+  --danger-bg: #f5d5d2;
+  --info: #2c6278;
+  --info-bg: #dcebf0;
+  --tip: #2c6e62;
+  --tip-bg: #d9ece7;
+  --question: #6b4380;
+  --question-bg: #eadff0;
+  --example: #4e4f8c;
+  --example-bg: #e3e3f2;
+  --abstract: #544432;
+  --abstract-bg: #efe3c6;
+  --code-bg: #2c241b;
+  --code-text: #f3ead8;
+  --inline-code-bg: #e8dac0;
+  --shadow-sm: 0 1px 2px rgba(59, 47, 32, 0.08);
+  --shadow-md: 0 10px 25px rgba(59, 47, 32, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Header */
+.wiki-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.icon-btn {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--bg-hover);
+}
+
+.course-brand {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-main);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-search {
+  position: relative;
+  flex: 1;
+  max-width: 440px;
+}
+
+#wiki-search-input {
+  width: 100%;
+  padding: 0.48rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+#wiki-search-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: var(--bg-surface);
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  z-index: 60;
+}
+
+.search-result-item {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  text-decoration: none;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover,
+.search-result-item.is-focused {
+  background: var(--accent-soft);
+}
+
+.search-result-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.search-badge {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.search-snippet {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.search-empty {
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.theme-switcher {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--bg-subtle);
+  padding: 0.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.theme-switcher button {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-switcher button:hover {
+  color: var(--text-main);
+}
+
+.theme-switcher button.is-active {
+  background: var(--bg-surface);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Main shell + Sidebar */
+.wiki-shell {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  min-height: calc(100vh - 58px);
+}
+
+body.sidebar-collapsed .wiki-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.sidebar-collapsed .wiki-sidebar {
+  display: none;
+}
+
+.wiki-sidebar {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  padding: 1.1rem 0.9rem 2rem;
+  overflow-y: auto;
+  position: sticky;
+  top: 58px;
+  max-height: calc(100vh - 58px);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.nav-link:hover,
+.nav-module-link:hover,
+.nav-lesson-link:hover {
+  background: var(--bg-subtle);
+}
+
+.nav-link.is-active,
+.nav-module-link.is-active,
+.nav-lesson-link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.sidebar-part {
+  margin-top: 0.85rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.sidebar-module {
+  margin-top: 0.25rem;
+}
+
+.sidebar-module > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sidebar-module > summary::before {
+  content: "▸";
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+
+.sidebar-module[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.nav-module-link {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.sidebar-lessons {
+  list-style: none;
+  margin: 0.2rem 0 0.4rem 0.75rem;
+  padding: 0 0 0 0.5rem;
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.nav-lesson-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+.lesson-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border-color);
+  background: transparent;
+}
+
+li.is-read .lesson-status-dot {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+li.is-read .nav-lesson-link {
+  color: var(--text-main);
+}
+
+/* Content Area */
+.wiki-main {
+  padding: 2rem clamp(1.2rem, 4vw, 3rem) 4rem;
+  min-width: 0;
+}
+
+.wiki-content {
+  max-width: 75ch;
+  margin: 0 auto;
+}
+
+.wiki-content h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0.4rem 0 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.wiki-content h2 {
+  font-size: 1.42rem;
+  line-height: 1.3;
+  margin: 2.2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.wiki-content h3 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.6rem;
+}
+
+.wiki-content p {
+  margin: 0.85rem 0;
+}
+
+.breadcrumb {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.lesson-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.lesson-read-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+/* Callouts & Blockquotes */
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.7rem 1rem;
+  border-left: 4px solid var(--border-color);
+  background: var(--bg-subtle);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+}
+
+.callout {
+  margin: 1.25rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  border-left-width: 4px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.callout-title {
+  padding: 0.6rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+details.callout > summary.callout-title {
+  cursor: pointer;
+}
+
+.callout-body {
+  padding: 0.2rem 0.95rem 0.85rem;
+}
+
+.callout-body > p:first-child {
+  margin-top: 0.35rem;
+}
+
+.callout-body > p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-question {
+  border-left-color: var(--question);
+  background: var(--question-bg);
+}
+
+.callout-question .callout-title {
+  color: var(--question);
+}
+
+.callout-example {
+  border-left-color: var(--example);
+  background: var(--example-bg);
+}
+
+.callout-example .callout-title {
+  color: var(--example);
+}
+
+.callout-info {
+  border-left-color: var(--info);
+  background: var(--info-bg);
+}
+
+.callout-info .callout-title {
+  color: var(--info);
+}
+
+.callout-warning {
+  border-left-color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.callout-warning .callout-title {
+  color: var(--warning);
+}
+
+.callout-tip {
+  border-left-color: var(--tip);
+  background: var(--tip-bg);
+}
+
+.callout-tip .callout-title {
+  color: var(--tip);
+}
+
+.callout-abstract {
+  border-left-color: var(--abstract);
+  background: var(--abstract-bg);
+}
+
+.callout-success {
+  border-left-color: var(--success);
+  background: var(--success-bg);
+}
+
+.callout-success .callout-title {
+  color: var(--success);
+}
+
+/* Code, Tables, Images, SVG */
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--inline-code-bg);
+  padding: 0.12em 0.35em;
+  border-radius: 5px;
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.5;
+  margin: 1.2rem 0;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: 0.88rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+  font-size: 0.94rem;
+}
+
+th,
+td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-subtle);
+  font-weight: 700;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.wiki-svg,
+.wiki-image {
+  margin: 1.4rem 0;
+  padding: 0.9rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.wiki-svg svg,
+.wiki-image img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.wiki-image figcaption {
+  margin: 0.65rem auto 0;
+  max-width: 62ch;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.wiki-image + .callout-tip {
+  margin-top: -0.5rem;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.wiki-image + .callout-tip ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+}
+
+/* Checklists */
+.wiki-checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+.checklist-item {
+  margin: 0.45rem 0;
+}
+
+.checklist-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.checklist-item input[type="checkbox"] {
+  margin-top: 0.35rem;
+  accent-color: var(--accent);
+}
+
+/* Glossary Terms & Tooltip */
+.glossary-term {
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: 0.2em;
+  color: inherit;
+  cursor: help;
+}
+
+.glossary-term:hover,
+.glossary-term:focus {
+  background: var(--accent-soft);
+  border-radius: 3px;
+}
+
+.glossary-tooltip {
+  position: fixed;
+  z-index: 80;
+  max-width: 340px;
+  padding: 0.8rem 0.95rem;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.glossary-tooltip-title {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--accent-text);
+}
+
+.glossary-tooltip-def {
+  margin: 0 0 0.45rem;
+}
+
+.glossary-tooltip-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Interactive Quiz */
+.quiz-container {
+  margin: 1.25rem 0 1.8rem;
+  padding: 1.1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.quiz-question {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.95rem 1.05rem;
+  margin: 0 0 1rem;
+  background: var(--bg-page);
+}
+
+.quiz-question legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.7rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.quiz-question legend + * {
+  clear: both;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.quiz-option input[type="radio"] {
+  margin-top: 0.38rem;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.quiz-option-letter {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.quiz-option:hover {
+  background: var(--bg-subtle);
+}
+
+.quiz-option.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+
+.quiz-option.is-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.quiz-feedback {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: var(--bg-subtle);
+}
+
+.quiz-feedback.is-correct {
+  background: var(--success-bg);
+  color: var(--text-main);
+}
+
+.quiz-feedback.is-wrong {
+  background: var(--danger-bg);
+  color: var(--text-main);
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.btn-quiz-check,
+.backup-controls button {
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-quiz-reset,
+.backup-controls button#btn-import-backup {
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.backup-controls button.btn-danger-subtle {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.quiz-score {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+/* Personal Notes */
+.personal-notes {
+  margin: 2rem 0 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.personal-notes > summary {
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--bg-subtle);
+}
+
+.personal-notes-body {
+  padding: 0.9rem 1rem;
+}
+
+#personal-notes-input {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.personal-notes-footer {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Progress Dashboard */
+.progress-dashboard {
+  margin-bottom: 2rem;
+  padding: 1.15rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.progress-header h2 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.backup-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.backup-feedback {
+  margin-bottom: 0.9rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.backup-feedback.is-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.backup-feedback.is-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 10px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.45rem 0 0.75rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.progress-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.progress-next-lessons {
+  margin: 0.85rem 0;
+}
+
+.progress-next-lessons ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.progress-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.progress-module-card {
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+}
+
+.progress-module-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Page Pager */
+.page-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.page-pager a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pager-next {
+  margin-left: auto;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .wiki-header {
+    flex-wrap: wrap;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .header-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .wiki-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-sidebar {
+    position: fixed;
+    top: 58px;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 85vw);
+    z-index: 50;
+    box-shadow: var(--shadow-md);
+    display: none;
+  }
+
+  body.sidebar-mobile-open .wiki-sidebar {
+    display: block;
+  }
+
+  body.sidebar-collapsed .wiki-shell {
+    grid-template-columns: 1fr;
+  }
+}

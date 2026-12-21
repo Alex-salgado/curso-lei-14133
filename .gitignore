@@ -1,0 +1,23 @@
+# Documentação local e arquivos-fonte originais (não vão para o repositório público)
+GUIA_MANUTENCAO_DEPLOY.md
+fonte/
+CURSO_CONTEXTO.md
+
+# Arquivos locais de apoio / referência (não necessários no site público)
+L14133.pdf
+Lei 14.133.pdf
+prompt.txt
+scratch/
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python / temporários
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
