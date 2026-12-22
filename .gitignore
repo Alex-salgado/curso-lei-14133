@@ -16,6 +16,17 @@ desktop.ini
 .vscode/
 .idea/
 
+# Ferramentas locais do ledor TTS e pastas de teste (não vão para o repositório público)
+wiki-ledor/
+wiki-ledor2/
+gerar_audios_tts.py
+abrir-gerador-audios.bat
+abrir-wiki.bat
+ledor1.txt
+dicionario-pronuncia*.json
+.tts_generator_config.json
+ffmpeg.exe
+
 # Python / temporários
 __pycache__/
 *.py[cod]
