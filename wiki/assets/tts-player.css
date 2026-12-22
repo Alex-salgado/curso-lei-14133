@@ -1,0 +1,292 @@
+/* Ledor de Textos (TTS) — Barra única compacta integrada aos temas Claro, Escuro e Sépia */
+
+/* Espaçamento inferior discreto quando o dock está visível */
+body.tts-dock-open {
+  padding-bottom: 76px;
+}
+
+/* Gatilho discreto no cabeçalho da wiki */
+.tts-header-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.34rem 0.68rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tts-header-trigger:hover {
+  background: var(--bg-hover);
+}
+
+.tts-header-trigger.is-open {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.tts-header-trigger svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Interação e destaque nos blocos legíveis do conteúdo */
+.tts-readable-block {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 6px;
+}
+
+.tts-readable-block:hover {
+  cursor: pointer;
+}
+
+.tts-block-active {
+  background-color: var(--accent-soft) !important;
+  box-shadow: -4px 0 0 0 var(--accent), 0 0 0 4px var(--accent-soft);
+  border-radius: 4px;
+}
+
+html[data-theme="escuro"] .tts-block-active {
+  background-color: rgba(96, 165, 250, 0.18) !important;
+  box-shadow: -4px 0 0 0 var(--accent), 0 0 0 4px rgba(96, 165, 250, 0.18);
+}
+
+html[data-theme="sepia"] .tts-block-active {
+  background-color: rgba(154, 82, 27, 0.14) !important;
+  box-shadow: -4px 0 0 0 var(--accent), 0 0 0 4px rgba(154, 82, 27, 0.14);
+}
+
+/* Container fixo do dock no rodapé */
+.tts-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 48;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  padding: 0 0.75rem 0.6rem;
+}
+
+.tts-dock[hidden] {
+  display: none !important;
+}
+
+.tts-dock-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 980px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Aviso compacto (só aparece em caso de fallback offline ou erro) */
+.tts-fallback-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tts-fallback-banner.is-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.tts-fallback-banner[hidden] {
+  display: none !important;
+}
+
+.tts-retry-btn {
+  background: var(--bg-surface);
+  color: var(--accent-text);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.18rem 0.52rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tts-retry-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Barra única principal de controles */
+.tts-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.48rem 0.75rem;
+}
+
+.tts-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.tts-right-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.tts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tts-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.tts-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tts-btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  padding: 0 0.8rem;
+}
+
+.tts-btn-primary:hover:not(:disabled) {
+  background: var(--accent-text);
+  border-color: var(--accent-text);
+  color: #ffffff;
+}
+
+html[data-theme="escuro"] .tts-btn-primary,
+html[data-theme="escuro"] .tts-btn-primary:hover:not(:disabled) {
+  color: #0b1120;
+}
+
+.tts-btn-close {
+  font-size: 1.05rem;
+  line-height: 1;
+  padding: 0 0.5rem;
+}
+
+.tts-counter {
+  flex: 1;
+  min-width: 150px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tts-counter.is-playing {
+  color: var(--text-main);
+}
+
+.tts-voice-select,
+.tts-rate-select {
+  height: 32px;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tts-voice-select {
+  width: 240px;
+  max-width: 34vw;
+  text-overflow: ellipsis;
+}
+
+.tts-rate-select {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.tts-voice-select:focus,
+.tts-rate-select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Responsividade */
+@media (max-width: 780px) {
+  body.tts-dock-open {
+    padding-bottom: 112px;
+  }
+
+  .tts-bar {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .tts-counter {
+    order: 3;
+    flex-basis: 100%;
+    text-align: left;
+    font-size: 0.8rem;
+  }
+
+  .tts-right-group {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .tts-voice-select {
+    width: auto;
+    max-width: 170px;
+    flex: 1;
+  }
+
+  .tts-header-trigger .tts-trigger-label {
+    display: none;
+  }
+}
